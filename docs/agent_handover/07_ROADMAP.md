@@ -15,7 +15,7 @@ The order below is this audit's recommendation, except where a source is named. 
 
 5. Decide what to do with the two placeholder library characters.
 6. Confirm the Windows app on real machines with the nine-step checklist.
-7. Check the live sites, Petdex matching and store listings.
+7. Check the store listings and the live media sites.
 8. Fix the submission preview for community characters.
 9. Pass Spotify's podcast information to the classifier.
 

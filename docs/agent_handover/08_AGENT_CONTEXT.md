@@ -68,7 +68,7 @@ What a new agent would otherwise have to learn by asking or by breaking somethin
 - The code at `5854018` is what the project intends to keep. Uncommitted work elsewhere is UNKNOWN.
 - Dates come from commit and workflow timestamps.
 - Statements about training and research come from project notes unless marked as measured in the audit.
-- Nothing was checked against the live site, the live stores, live AI providers or a Windows machine.
+- Nothing was checked against the store listings, live media sites, live AI providers or a Windows machine.
 
 ## Finishing a piece of work
 

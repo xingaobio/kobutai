@@ -43,16 +43,19 @@ Run on 2026-12-27 at `5854018`, Linux, Node 22.24.0.
 | `npm run desktop:check` | Pass: 97 tests |
 | `npm run desktop:e2e` (its two steps) | Pass: 2 tests |
 | `python3 scripts/lines2json.py --check` | Pass: 857 lines in each of 3 languages |
+| Live Petdex end-to-end tests (`PETDEX_LIVE=1`, `match-live` and `petdex-live`) | Pass: 4 |
+| `npm run match:check` against the live Petdex list | Pass: every character in the table exists |
+| Live site https://kobutai.pages.dev | Home, install and privacy pages load and are identical to `site/` |
+| Download links used by the site | All three files of `v0.2.0` download |
 | Rust logic and payload tests | Pass: 28, in a temporary crate outside the repository |
 
 **Not run:**
 
 - `cargo test` in place, because Linux lacked `gdk-3.0`
 - `tauri build`, and anything on real Windows
-- `npm run match:check` and the live Petdex tests, because the network blocked the host
-- Any check of the live website, stores, media sites or AI providers
+- Any check of the store listings, live media sites or AI providers
 
-The skipped end-to-end tests are four that need the live Petdex site and two that make store screenshots.
+The skipped end-to-end tests are the four live Petdex ones, which passed in the separate run above, and two that make store screenshots.
 
 Latest workflows on `main`: Desktop passed at `73c6a9b`, Landing page at `5854018`, Release at `ca977be`.
 

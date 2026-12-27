@@ -13,8 +13,8 @@ As of commit `5854018`, audited 2026-12-27. Labels are defined in [00_START_HERE
 | On-device classifier | `src/lib/tagging/model/`, exact match with 559 reference outputs |
 | Optional user AI with keys, sign-in or custom endpoint | `src/lib/llm/`, `tests/e2e/models.spec.ts`. No live provider was contacted in the audit |
 | Remote library, offline copy, 12-hour sync | `src/lib/librarySync.ts`, `tests/e2e/library.spec.ts` |
-| Petdex search and import, local sheet import | `src/lib/petdex.ts`, `src/lib/importer.ts`. The live tests were not run |
-| Automatic character matching, off by default | `src/lib/match/`. 73 rules, 162 characters. Live check not run |
+| Petdex search and import, local sheet import | `src/lib/petdex.ts`, `src/lib/importer.ts`. Passed against the live site |
+| Automatic character matching, off by default | `src/lib/match/`. 73 rules, 162 characters. All exist on live Petdex |
 | Emoji, kaomoji, encores, character lines | `src/components/Bubble.svelte`, `src/lib/dialogue/`, `src/lib/emoji/` |
 | Picture-in-picture window, popup, options page | `tests/e2e/pip.spec.ts`, `popup.spec.ts` |
 | Chinese, English and Japanese interface | `src/lib/i18n/`, `tests/e2e/i18n-share.spec.ts` |
@@ -45,9 +45,7 @@ As of commit `5854018`, audited 2026-12-27. Labels are defined in [00_START_HERE
 
 - Results of the nine-step Windows checklist in `docs/development/DESKTOP.md` section 6.
 - Which version and visibility each store currently serves. Repository links point to both listings.
-- Whether the live website and its download links work today. The audit environment could not reach the site.
 - Whether live-site selectors still match YouTube, YouTube Music, Bilibili and Spotify.
-- Whether `match/table.ts` still matches the live Petdex list.
 - Whether any owner machine holds uncommitted work. Original art certainly exists only there.
 
 ## Known issues
@@ -57,7 +55,7 @@ As of commit `5854018`, audited 2026-12-27. Labels are defined in [00_START_HERE
 | # | Issue | Where | Confidence |
 |---|---|---|---|
 | 1 | The Chinese release notes join a URL to the next sentence (`?lang=zh安装包还没有签名`), so the link will probably break in the **next** release. The published v0.2.0 notes are not affected: they have different wording without this link | `.github/workflows/release.yml`, last line of the notes | High, read in the source |
-| 2 | `og:image` and other social tags use a relative URL. Many sites need an absolute one, so previews may have no image | `site/index.html:11` | Medium, not tested live |
+| 2 | `og:image` and other social tags use a relative URL. Many sites need an absolute one, so previews may have no image | `site/index.html:11` | Medium. The live page does serve the relative URL; no social site was tried |
 | 3 | Moderators are told to preview a submission by importing `pack.json`, but the importer reads only `pet.json`. The submitted name, author and tags are ignored (the character is named after the image file), and a sheet that is not on the Petdex grid is refused | `src/lib/importer.ts:49-62`, `docs/characters/COMMUNITY-CHARACTERS.md:21` | High, read in the source |
 | 4 | Regenerating a built-in character with `video2pack.py` and copying the result into `public/packs/` would drop `names` (all twelve) and `tags.vclass` (Popo, Tingting), which were added by hand in `public/packs/` | `scripts/video2pack.py`, `art/roster.json` | High, by comparing files |
 | 5 | A video switched inside a single-page site may be tagged with the previous duration | `docs/development/CLASSIFIER.md`, known limits | Documented, rare |

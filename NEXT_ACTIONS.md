@@ -49,11 +49,11 @@
 - **Depends on:** Windows 11 and the installer from `v0.2.0`.
 - **Done when:** each of the nine steps has a recorded result, including which players report no title.
 
-### 7. Check what the audit could not reach
+### 7. Check the stores and live media sites
 
-- **Do:** run `npm run match:check` and `PETDEX_LIVE=1 npm run e2e`. Open the site, its download links and both store pages. Play something on YouTube, YouTube Music, Bilibili and Spotify.
-- **Files:** `src/lib/match/table.ts`, `src/lib/media/adapters/`, `site/`.
-- **Depends on:** network access to `kobutai.pages.dev`, `assets.petdex.dev` and the media sites.
+- **Do:** open both store pages and note the version and visibility. Load the extension and play something on YouTube, YouTube Music, Bilibili and Spotify.
+- **Files:** `src/lib/media/adapters/`.
+- **Depends on:** a real browser with access to those sites.
 - **Done when:** results are in `CURRENT_STATE.md` and any failure is its own item.
 
 ## P3: improvements

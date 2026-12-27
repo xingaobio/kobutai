@@ -86,11 +86,11 @@ Follow "更新模型" in [CLASSIFIER.md](../development/CLASSIFIER.md): copy the
 | Area | Automated | Verified in this audit | Gap |
 |---|---|---|---|
 | Core logic | 341 unit tests | Passed | |
-| Extension in Chromium | 40 end-to-end tests with local pages | Passed | No live site is covered |
+| Extension in Chromium | 40 end-to-end tests with local pages | Passed | No live media site is covered |
 | Desktop front end | 97 unit and 2 smoke tests | Passed | Tauri is stubbed |
 | Rust logic | 28 tests | Passed in isolation | |
 | Rust Windows code | Compiled in CI only | Not run | Needs the manual checklist |
-| Petdex and matching | Live tests, off by default | Not run | Needs network |
+| Petdex and matching | Live tests, off by default | Passed against live Petdex | Needs network, so not in the default run |
 | AI providers | Unit tests and a mock | Passed with mocks | No live provider call |
 | Firefox, Safari | None | Not applicable | Not supported |
 | Accessibility, performance | None found | Not checked | |

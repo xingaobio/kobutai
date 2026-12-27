@@ -31,7 +31,7 @@ If type checking complains about missing `.wxt` files, run `npx wxt prepare`.
 | `npm run check` | The three above in order | Each part passed separately |
 | `npm run e2e` | Test build to `.output-e2e`, then Playwright | Pass: 40, 6 skipped |
 | `npm run zip` | `.output/kobutai-<version>-chrome.zip` for stores | Pass, 9.64 MB |
-| `npm run match:check` | Checks the matching table against live Petdex | Not run, host blocked |
+| `npm run match:check` | Checks the matching table against live Petdex | Pass. Behind a proxy, prefix it with `NODE_USE_ENV_PROXY=1` |
 | `npm run desktop:check` | Desktop types and unit tests, any OS | Pass: 97 |
 | `npm run desktop:ui:build` | Builds `desktop/dist` | Pass |
 | `npm run desktop:e2e` | Desktop page in Chromium with Tauri stubbed | Pass: 2 |
